@@ -252,7 +252,9 @@ after the streaming work are in `../docs/MEMORIA_RUST.md`.
 
 ## Docker
 
-From `rust/`, using the separate Compose stack:
+From `rust/`, using the separate Compose stack. First write the PostgreSQL
+password to `rust/db_password.txt` (git-ignored, no trailing newline), e.g.
+`printf '%s' 'your-password' > db_password.txt`:
 
 ```text
 docker compose up -d db
@@ -262,7 +264,7 @@ docker compose up -d web
 ```
 
 The stack binds the web port to localhost and keeps its own database/media volumes.
-Use `docker compose down` to stop it. `RUST_POSTGRES_PASSWORD` is required (there is no default); Compose passes it to both containers as a Docker secret. The Docker
+Use `docker compose down` to stop it. There is no default password: Compose reads `db_password.txt` and passes it to both containers as a Docker secret. A step-by-step guide is in `../docs/GUIA_INSTALACION.md`. The Docker
 build must be validated in the target deployment environment.
 
 ## Implementation map

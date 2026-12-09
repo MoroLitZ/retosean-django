@@ -2136,14 +2136,20 @@ z,ESTUDIANTE
 
 // Regresiones de QA (a39b9ce9b en Django): CFG-02, CFG-07, CFG-09 y CFG-10.
 
-/// CFG-07: compose sin secreto débil por defecto; RUST_POSTGRES_PASSWORD se
-/// toma del .env y es obligatorio (como DB_PASSWORD en el compose de Django).
+/// CFG-07: compose sin secreto débil por defecto; la clave se lee de
+/// db_password.txt (secreto de archivo, fuera de git).
 #[test]
 fn test_compose_exige_contrasena_de_base_de_datos() {
     let compose = include_str!("../compose.yml");
     assert!(
-        compose.contains("${RUST_POSTGRES_PASSWORD:?"),
-        "compose debe exigir la variable: {compose}"
+        compose.contains("file: ./db_password.txt"),
+        "compose debe leer la clave de un archivo: {compose}"
+    );
+    assert!(
+        include_str!("../../.gitignore")
+            .lines()
+            .any(|l| l.trim() == "db_password.txt"),
+        "db_password.txt no debe subirse a git"
     );
     // OPS-6: la contraseña llega como Docker secret, no como variable visible.
     assert_eq!(compose.matches("secrets: [db_password]").count(), 2);

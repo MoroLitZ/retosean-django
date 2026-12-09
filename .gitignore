@@ -29,4 +29,5 @@ CLAUDE.md
 # Rust build outputs and local configuration
 target/
 rust/.env
+db_password.txt
 .rust-media/

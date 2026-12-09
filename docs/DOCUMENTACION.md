@@ -1412,10 +1412,10 @@ RUST_BIND=127.0.0.1:8080
 RUST_LOG=retosean=info
 ```
 
-Para Docker Compose es obligatorio definir además:
+Para Docker Compose es obligatorio crear además el archivo `rust/db_password.txt` (fuera de git, sin salto de línea final) con la contraseña de PostgreSQL:
 
-```env
-RUST_POSTGRES_PASSWORD=contraseña-para-compose
+```bash
+printf '%s' 'contraseña-para-compose' > rust/db_password.txt
 ```
 
 ### 12.3 Comandos básicos
@@ -1524,7 +1524,7 @@ Si SMTP no está configurado, se usa un backend de consola que registra los corr
 
 | Variable | Requisito |
 |---|---|
-| `RUST_POSTGRES_PASSWORD` | Obligatoria para Docker Compose. No tiene valor por defecto. Se entrega como Docker secret `db_password`. |
+| `rust/db_password.txt` | Archivo obligatorio para Docker Compose. No hay valor por defecto. Se entrega como Docker secret `db_password`. |
 
 ---
 
@@ -2471,11 +2471,7 @@ target/release/retosean
 
 El compose está en `rust/compose.yml` o en el directorio `rust` del proyecto, según la referencia verificada.
 
-Requisito obligatorio:
-
-```env
-RUST_POSTGRES_PASSWORD=<contraseña>
-```
+Requisito obligatorio: el archivo `rust/db_password.txt` con la contraseña, sin salto de línea final.
 
 Características del servicio `db`:
 

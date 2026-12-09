@@ -23,6 +23,8 @@ administrador cierra el ciclo emitiendo certificados.
 
 ## Puesta en marcha
 
+¿Primera vez con el proyecto? Sigue la [guía de instalación paso a paso](docs/GUIA_INSTALACION.md): cubre Docker y la instalación nativa en Windows, macOS y Linux, las cuentas de demostración y los problemas frecuentes.
+
 La documentación oficial para usuarios y desarrolladores está en [`docs/DOCUMENTACION.md`](docs/DOCUMENTACION.md); la referencia técnica breve está en [`rust/README.md`](rust/README.md). El arranque
 rápido desde la raíz del repositorio (PowerShell) es:
 

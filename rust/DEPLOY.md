@@ -11,7 +11,6 @@ Set these as environment variables. The binary also reads `.env` and `../.env`.
 |---|---|---|
 | `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD` | Your PostgreSQL server | `localhost`, `5432`, `retosean`, empty |
 | `RUST_DB_NAME` | Database name (1–63 ASCII letters, digits or underscores), e.g. `retosean_rust` | `retosean_rust` |
-| `RUST_POSTGRES_PASSWORD` | Required by Compose; passed as a Docker secret | no default |
 | `RUST_BIND` | `127.0.0.1:8080` behind a proxy; `0.0.0.0:8080` in Docker | `127.0.0.1:8080` |
 | `RUST_SITE_URL` | Public address, e.g. `https://retos.example.edu.co`; used in email links | `http://<RUST_BIND>` |
 | `DB_PASSWORD_FILE` | Path to a file holding the password (Docker secret); trailing CR/LF are stripped; wins over `DB_PASSWORD` | unset |
@@ -24,8 +23,9 @@ Set these as environment variables. The binary also reads `.env` and `../.env`.
 ## Steps to go live
 
 1. **Server.** A Linux machine with PostgreSQL. `compose.yml` in this folder
-   runs PostgreSQL 18 and the app together; set `RUST_POSTGRES_PASSWORD` in
-   `rust/.env` (see `.env.example`) — compose refuses to start without it.
+   runs PostgreSQL 18 and the app together; write the database password to
+   `rust/db_password.txt` (git-ignored, no trailing newline); compose sends it
+   to both containers as a Docker secret.
    The container runs with a read-only root filesystem, a `tmpfs` `/tmp`,
    `cap_drop: ALL`, `no-new-privileges`, `mem_limit: 1g`, health checks, the
    database password as a Docker secret, and the web port published only on

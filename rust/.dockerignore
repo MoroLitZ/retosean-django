@@ -1,5 +1,6 @@
 target/
 .env
+db_password.txt
 .rust-media/
 .playwright-cli/
 output/
